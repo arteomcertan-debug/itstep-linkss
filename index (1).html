@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT STEP Academy Moldova — Где нас можно найти</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- QRCode.js for crisp canvas QR generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        stepDark: '#070B19',
+                        stepNavy: '#0D142C',
+                        stepPurple: '#6366F1',
+                        stepCyan: '#00E5FF',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle grid & glass effects */
+        body {
+            background-color: #070B19;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(0, 229, 255, 0.14) 0px, transparent 50%),
+                radial-gradient(at 50% 90%, rgba(139, 92, 246, 0.15) 0px, transparent 55%);
+            background-attachment: fixed;
+        }
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(17, 25, 54, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card:hover {
+            background: rgba(24, 35, 74, 0.85);
+            border-color: rgba(0, 229, 255, 0.45);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px -10px rgba(0, 229, 255, 0.25), 0 0 15px rgba(99, 102, 241, 0.15);
+        }
+        .neon-btn {
+            background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+            box-shadow: 0 8px 25px -5px rgba(6, 182, 212, 0.45);
+            transition: all 0.3s ease;
+        }
+        .neon-btn:hover {
+            filter: brightness(1.12);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -4px rgba(0, 229, 255, 0.6);
+        }
+        /* Hide scrollbar cleanly */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen bg-grid antialiased selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col items-center justify-between">
+
+    <!-- Floating Decorative Orbs -->
+    <div class="fixed top-20 left-10 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
+    <div class="fixed bottom-20 right-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-2xl px-4 sm:px-6 pt-6 pb-16 relative z-10 flex flex-col items-center">
+
+        <!-- Top Utility Bar: Language Switcher & Quick Share/QR -->
+        <header class="w-full flex items-center justify-between mb-8">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-cyan-300">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span>Moldova • Chișinău & Bălți</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- QR Code Trigger -->
+                <button onclick="openModal('qrModal')" aria-label="Показать QR-код" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan-400 transition active:scale-95" title="QR-код страницы">
+                    <i class="fa-solid fa-qrcode text-base"></i>
+                </button>
+
+                <!-- Copy Link Button -->
+                <button onclick="copyPageLink()" aria-label="Скопировать ссылку" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan-400 transition active:scale-95" title="Копировать ссылку">
+                    <i class="fa-solid fa-share-nodes text-base"></i>
+                </button>
+
+                <!-- RU / RO Language Toggle -->
+                <div class="inline-flex rounded-xl bg-slate-900/90 p-1 border border-white/10">
+                    <button id="btn-ru" onclick="setLanguage('ru')" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow">
+                        RU
+                    </button>
+                    <button id="btn-ro" onclick="setLanguage('ro')" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+                        RO
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Brand Identity & Hero Heading -->
+        <section class="text-center flex flex-col items-center mb-8 w-full">
+            <!-- Custom SVG Brand Emblem -->
+            <div class="relative mb-5 animate-float">
+                <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-indigo-500 via-cyan-400 to-purple-500 opacity-75 blur-md"></div>
+                <div class="relative w-24 h-24 rounded-3xl bg-[#0B1126] border border-white/15 flex flex-col items-center justify-center shadow-2xl">
+                    <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 20L32 10L48 20V36L32 46L16 36V20Z" stroke="url(#stepGrad)" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M24 27L32 22L40 27" stroke="#00E5FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M32 32V45" stroke="#6366F1" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="31" r="3" fill="#00E5FF"/>
+                        <defs>
+                            <linearGradient id="stepGrad" x1="16" y1="10" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#00E5FF"/>
+                                <stop offset="1" stop-color="#6366F1"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="text-[10px] font-display font-bold tracking-widest text-cyan-400 mt-0.5">IT STEP</span>
+                </div>
+                <!-- Verified Check Badge -->
+                <div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center border-2 border-[#070B19] shadow-lg" title="Official IT STEP Academy Moldova">
+                    <i class="fa-solid fa-check text-xs font-black"></i>
+                </div>
+            </div>
+
+            <!-- Academy Title -->
+            <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest text-indigo-300 mb-2">
+                <span>IT STEP Academy Moldova</span>
+            </div>
+
+            <!-- Main Callout: "Где нас можно найти" -->
+            <h1 data-i18n="mainHeading" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-cyan-100 to-indigo-300 bg-clip-text text-transparent mb-3">
+                Где нас можно найти
+            </h1>
+
+            <p data-i18n="subHeading" class="text-slate-400 text-sm sm:text-base max-w-md leading-relaxed">
+                Международная компьютерная академия в Молдове. Выбирайте удобную платформу, читайте отзывы и записывайтесь на пробный урок!
+            </p>
+        </section>
+
+        <!-- Primary CTA Button: Free Trial Lesson -->
+        <div class="w-full mb-7">
+            <button onclick="openModal('trialModal')" class="neon-btn w-full py-4 px-6 rounded-2xl font-bold text-white text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer group">
+                <i class="fa-solid fa-rocket text-cyan-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span data-i18n="ctaTrial">Записаться на бесплатный пробный урок</span>
+                <i class="fa-solid fa-arrow-right text-sm opacity-80 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="w-full flex items-center gap-2 overflow-x-auto pb-2 mb-5 no-scrollbar">
+            <button onclick="filterLinks('all')" id="tab-all" class="filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 whitespace-nowrap transition">
+                <span data-i18n="filterAll">Все платформы</span>
+            </button>
+            <button onclick="filterLinks('social')" id="tab-social" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white whitespace-nowrap transition">
+                <span data-i18n="filterSocial">Соцсети и видео</span>
+            </button>
+            <button onclick="filterLinks('reviews')" id="tab-reviews" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white whitespace-nowrap transition">
+                <span data-i18n="filterReviews">Отзывы и рейтинг</span>
+            </button>
+            <button onclick="filterLinks('study')" id="tab-study" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white whitespace-nowrap transition">
+                <span data-i18n="filterStudy">Курсы и связь</span>
+            </button>
+        </div>
+
+        <!-- Interactive Selection Menu / Links Grid -->
+        <section id="linksContainer" class="w-full flex flex-col gap-3.5 mb-10">
+
+            <!-- 1. INSTAGRAM -->
+            <a href="https://www.instagram.com/itstep_moldova/" target="_blank" rel="noopener noreferrer" data-category="social" class="link-item glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 group">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-pink-500/25 group-hover:scale-105 transition-transform">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition">Instagram</h2>
+                        <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-pink-500/20 text-pink-300 border border-pink-500/30">@itstep_moldova</span>
+                    </div>
+                    <p data-i18n="descInsta" class="text-xs sm:text-sm text-slate-400 mt-1 line-clamp-2">
+                        Актуальные новости, жизнь студентов, анонсы ивентов и бесплатных мастер-классов
+                    </p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-cyan-500/20 flex items-center justify-center text-slate-400 group-hover:text-cyan-300 transition shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                </div>
+            </a>
+
+            <!-- 2. TIKTOK -->
+            <a href="https://www.tiktok.com/@itstep_moldova" target="_blank" rel="noopener noreferrer" data-category="social" class="link-item glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 group">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-slate-950 border border-cyan-400/40 flex items-center justify-center text-white text-2xl shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform relative overflow-hidden">
+                    <i class="fa-brands fa-tiktok relative z-10 drop-shadow-[2px_2px_0px_#fe2c55]"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition">TikTok</h2>
+                        <span data-i18n="badgeTrends" class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">IT-тренды & юмор</span>
+                    </div>
+                    <p data-i18n="descTiktok" class="text-xs sm:text-sm text-slate-400 mt-1 line-clamp-2">
+                        Короткие видео об IT, тренды, лайфхаки и юмор от преподавателей и студентов
+                    </p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-cyan-500/20 flex items-center justify-center text-slate-400 group-hover:text-cyan-300 transition shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                </div>
+            </a>
+
+            <!-- 3. GOOGLE REVIEWS (With Interactive Leave Review / Branch Rating) -->
+            <div data-category="reviews" class="link-item glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 group">
+                <div class="flex items-center gap-4">
+                    <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-google text-transparent bg-clip-text bg-gradient-to-tr from-blue-600 via-red-500 to-amber-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 data-i18n="titleGoogle" class="font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition">Google Отзывы</h2>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                <i class="fa-solid fa-star text-[10px]"></i> 4.9 / 5.0
+                            </span>
+                        </div>
+                        <p data-i18n="descGoogle" class="text-xs sm:text-sm text-slate-400 mt-1">
+                            Реальные отзывы студентов и родителей, рейтинг филиалов в Кишинёве и Бельцах
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Pills inside Google Card -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-white/10">
+                    <a href="https://www.google.com/maps/search/IT+STEP+Academy+Moldova" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-map-location-dot text-cyan-400"></i>
+                        <span data-i18n="btnReadReviews">Читать отзывы (Кишинёв / Бельцы)</span>
+                    </a>
+                    <a href="https://www.google.com/maps/search/IT+STEP+Academy+Moldova" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-xs font-semibold text-amber-300 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span data-i18n="btnLeaveReview">Оставить отзыв</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. OFFICIAL WEBSITE (itstep.md) -->
+            <a href="https://itstep.md" target="_blank" rel="noopener noreferrer" data-category="study" class="link-item glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 group">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 data-i18n="titleSite" class="font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition">Официальный сайт</h2>
+                        <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">itstep.md</span>
+                    </div>
+                    <p data-i18n="descSite" class="text-xs sm:text-sm text-slate-400 mt-1 line-clamp-2">
+                        Курсы для взрослых, Малая Компьютерная Академия для детей (7–14 лет), IT-буткемпы
+                    </p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-cyan-500/20 flex items-center justify-center text-slate-400 group-hover:text-cyan-300 transition shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                </div>
+            </a>
+
+            <!-- 5. YOUTUBE -->
+            <a href="https://www.youtube.com/@ITSTEPAcademyMoldova" target="_blank" rel="noopener noreferrer" data-category="social" class="link-item glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 group">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-red-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-red-600/25 group-hover:scale-105 transition-transform">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition">YouTube</h2>
+                        <span data-i18n="badgeYt" class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-red-500/20 text-red-300 border border-red-500/30">Вебинары & проекты</span>
+                    </div>
+                    <p data-i18n="descYt" class="text-xs sm:text-sm text-slate-400 mt-1 line-clamp-2">
+                        Записи открытых уроков, защита дипломных проектов студентов и разборы профессий
+                    </p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-cyan-500/20 flex items-center justify-center text-slate-400 group-hover:text-cyan-300 transition shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                </div>
+            </a>
+
+            <!-- 6. TELEGRAM / WHATSAPP & FACEBOOK -->
+            <div data-category="study" class="link-item grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Telegram / Consultation -->
+                <a href="https://t.me/itstep_moldova" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-sky-500 flex items-center justify-center text-white text-xl shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-base text-white group-hover:text-cyan-300 transition">Telegram</h3>
+                        <p data-i18n="descTg" class="text-xs text-slate-400 truncate">Быстрая консультация и анонсы</p>
+                    </div>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/itstep.md" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl shadow-lg shadow-blue-600/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-base text-white group-hover:text-cyan-300 transition">Facebook</h3>
+                        <p data-i18n="descFb" class="text-xs text-slate-400 truncate">Сообщество и фотоотчёты</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Interactive Branches Switcher Card (Chișinău & Bălți) -->
+        <section class="w-full glass-card rounded-3xl p-5 sm:p-6 border border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400" data-i18n="branchesLabel">Наши кампусы в Молдове</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-white mt-0.5" data-i18n="branchesTitle">Адреса и контакты филиалов</h2>
+                </div>
+
+                <!-- City Switcher Buttons -->
+                <div class="inline-flex rounded-xl bg-slate-950/80 p-1 border border-white/10 self-start sm:self-auto">
+                    <button onclick="selectBranch('chisinau')" id="branch-btn-chisinau" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow">
+                        <span data-i18n="cityChisinau">Кишинёв</span>
+                    </button>
+                    <button onclick="selectBranch('balti')" id="branch-btn-balti" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+                        <span data-i18n="cityBalti">Бельцы (Bălți)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Branch Details Box -->
+            <div id="branchContent" class="bg-slate-950/60 rounded-2xl p-4 sm:p-5 border border-white/5 flex flex-col gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <p id="branchName" class="font-bold text-white text-sm sm:text-base">IT STEP Academy — Chișinău</p>
+                        <p id="branchAddress" class="text-slate-300 text-xs sm:text-sm mt-0.5">бул. Дечебал, 139 (bd. Decebal 139)</p>
+                        <p id="branchHours" class="text-slate-400 text-xs mt-1">Пн–Пт: 09:00 – 19:00 • Сб: 09:00 – 16:00</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-white/10">
+                    <a id="branchPhoneLink" href="tel:+37322854680" class="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-phone text-cyan-400"></i>
+                        <span id="branchPhoneText">+373 (22) 854-680</span>
+                    </a>
+                    <a id="branchMapLink" href="https://www.google.com/maps/search/?api=1&query=IT+STEP+Academy+Decebal+139+Chisinau" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-xs sm:text-sm font-semibold text-indigo-200 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-diamond-turn-right text-indigo-300"></i>
+                        <span data-i18n="btnOpenMap">Открыть на карте</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-10 text-center text-xs text-slate-500 flex flex-col items-center gap-2">
+            <p>© 2026 IT STEP Academy Moldova. All rights reserved.</p>
+            <p class="text-slate-600">Chișinău • Bălți • itstep.md</p>
+        </footer>
+    </main>
+
+    <!-- MODAL 1: Free Trial Lesson Registration -->
+    <div id="trialModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass-card bg-[#0E1630] border border-cyan-400/30 rounded-3xl w-full max-w-md p-6 relative shadow-2xl">
+            <button onclick="closeModal('trialModal')" aria-label="Закрыть" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white text-xl mb-4 shadow-lg">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+
+            <h3 data-i18n="modalTrialTitle" class="text-xl font-bold text-white">Бесплатный пробный урок</h3>
+            <p data-i18n="modalTrialSub" class="text-xs sm:text-sm text-slate-400 mt-1 mb-5">
+                Оставьте контакты — менеджер IT STEP свяжется с вами и подберёт удобное время!
+            </p>
+
+            <form id="trialForm" onsubmit="submitTrialForm(event)" class="flex flex-col gap-3.5">
+                <div>
+                    <label data-i18n="labelName" class="block text-xs font-medium text-slate-300 mb-1">Имя и фамилия</label>
+                    <input type="text" id="userName" required placeholder="Александр / Alexandru" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 focus:border-cyan-400 focus:outline-none text-sm text-white">
+                </div>
+
+                <div>
+                    <label data-i18n="labelPhone" class="block text-xs font-medium text-slate-300 mb-1">Телефон (Moldova)</label>
+                    <input type="tel" id="userPhone" required placeholder="+373 69 000 000" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 focus:border-cyan-400 focus:outline-none text-sm text-white">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label data-i18n="labelCity" class="block text-xs font-medium text-slate-300 mb-1">Филиал</label>
+                        <select id="userCity" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 focus:border-cyan-400 focus:outline-none text-sm text-white">
+                            <option value="Chișinău">Chișinău</option>
+                            <option value="Bălți">Bălți</option>
+                            <option value="Online">Online</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="labelProgram" class="block text-xs font-medium text-slate-300 mb-1">Направление</label>
+                        <select id="userProgram" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 focus:border-cyan-400 focus:outline-none text-sm text-white">
+                            <option value="Kids (7-14)">Дети (7–14 лет)</option>
+                            <option value="Programming">Программирование</option>
+                            <option value="Design">Дизайн & 3D</option>
+                            <option value="QA / Cyber">Тестирование / Cyber</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="neon-btn w-full py-3 rounded-xl font-bold text-white text-sm mt-2">
+                    <span data-i18n="btnSubmitTrial">Отправить заявку</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: QR Code Share -->
+    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass-card bg-[#0E1630] border border-cyan-400/30 rounded-3xl w-full max-w-sm p-6 text-center relative shadow-2xl">
+            <button onclick="closeModal('qrModal')" aria-label="Закрыть" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-bold text-white mb-1">IT STEP Academy Moldova</h3>
+            <p data-i18n="qrSub" class="text-xs text-slate-400 mb-5">Отсканируйте QR-код, чтобы открыть все ссылки академии</p>
+
+            <!-- QR Canvas Wrapper -->
+            <div class="bg-white p-4 rounded-2xl inline-flex items-center justify-center shadow-inner mb-5">
+                <div id="qrcode"></div>
+            </div>
+
+            <button onclick="copyPageLink()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs sm:text-sm font-semibold text-cyan-300 flex items-center justify-center gap-2 transition">
+                <i class="fa-regular fa-copy"></i>
+                <span data-i18n="btnCopyLink">Скопировать ссылку</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used!) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-5 py-3 rounded-2xl bg-slate-900/95 border border-cyan-400/50 text-white text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5 backdrop-blur-md">
+            <i class="fa-solid fa-circle-check text-cyan-400 text-base"></i>
+            <span id="toastMessage">Ссылка скопирована!</span>
+        </div>
+    </div>
+
+    <script>
+        // Translations Dictionary (RU / RO)
+        const translations = {
+            ru: {
+                mainHeading: "Где нас можно найти",
+                subHeading: "Международная компьютерная академия в Молдове. Выбирайте удобную платформу, читайте отзывы и записывайтесь на пробный урок!",
+                ctaTrial: "Записаться на бесплатный пробный урок",
+                filterAll: "Все платформы",
+                filterSocial: "Соцсети и видео",
+                filterReviews: "Отзывы и рейтинг",
+                filterStudy: "Курсы и связь",
+                descInsta: "Актуальные новости, жизнь студентов, анонсы ивентов и бесплатных мастер-классов",
+                badgeTrends: "IT-тренды & юмор",
+                descTiktok: "Короткие видео об IT, тренды, лайфхаки и юмор от преподавателей и студентов",
+                titleGoogle: "Google Отзывы",
+                descGoogle: "Реальные отзывы студентов и родителей, рейтинг филиалов в Кишинёве и Бельцах",
+                btnReadReviews: "Читать отзывы (Кишинёв / Бельцы)",
+                btnLeaveReview: "Оставить отзыв",
+                titleSite: "Официальный сайт",
+                descSite: "Курсы для взрослых, Малая Компьютерная Академия для детей (7–14 лет), IT-буткемпы",
+                badgeYt: "Вебинары & проекты",
+                descYt: "Записи открытых уроков, защита дипломных проектов студентов и разборы профессий",
+                descTg: "Быстрая консультация и анонсы",
+                descFb: "Сообщество и фотоотчёты",
+                branchesLabel: "Наши кампусы в Молдове",
+                branchesTitle: "Адреса и контакты филиалов",
+                cityChisinau: "Кишинёв",
+                cityBalti: "Бельцы (Bălți)",
+                btnOpenMap: "Открыть на карте",
+                modalTrialTitle: "Бесплатный пробный урок",
+                modalTrialSub: "Оставьте контакты — менеджер IT STEP свяжется с вами и подберёт удобное время!",
+                labelName: "Имя и фамилия",
+                labelPhone: "Телефон (Moldova)",
+                labelCity: "Филиал",
+                labelProgram: "Направление",
+                btnSubmitTrial: "Отправить заявку",
+                qrSub: "Отсканируйте QR-код, чтобы открыть все ссылки академии",
+                btnCopyLink: "Скопировать ссылку",
+                toastCopied: "Ссылка скопирована в буфер обмена!",
+                toastSent: "Заявка принята! Мы скоро свяжемся с вами."
+            },
+            ro: {
+                mainHeading: "Unde ne puteți găsi",
+                subHeading: "Academie internațională IT în Moldova. Alegeți platforma preferată, citiți recenziile și înscrieți-vă la o lecție demonstrativă!",
+                ctaTrial: "Înscrie-te la o lecție gratuită",
+                filterAll: "Toate platformele",
+                filterSocial: "Rețele sociale",
+                filterReviews: "Recenzii & Rating",
+                filterStudy: "Cursuri & Contact",
+                descInsta: "Noutăți actuale, viața studenților, anunțuri de evenimente și masterclass-uri gratuite",
+                badgeTrends: "Tendințe IT & umor",
+                descTiktok: "Videoclipuri scurte despre IT, trenduri, life-hack-uri și umor de la profesori și studenți",
+                titleGoogle: "Recenzii Google",
+                descGoogle: "Recenzii reale ale studenților și părinților, ratingul filialelor din Chișinău și Bălți",
+                btnReadReviews: "Citește recenziile (Chișinău / Bălți)",
+                btnLeaveReview: "Lasă o recenzie",
+                titleSite: "Site-ul oficial",
+                descSite: "Cursuri pentru adulți, Junior Computer Academy pentru copii (7–14 ani), bootcamp-uri IT",
+                badgeYt: "Webinare & proiecte",
+                descYt: "Înregistrări ale lecțiilor deschise, prezentări de proiecte și ghiduri în cariera IT",
+                descTg: "Consultație rapidă și anunțuri",
+                descFb: "Comunitate și galerii foto",
+                branchesLabel: "Campusurile noastre în Moldova",
+                branchesTitle: "Adresele și contactele filialelor",
+                cityChisinau: "Chișinău",
+                cityBalti: "Bălți",
+                btnOpenMap: "Deschide pe hartă",
+                modalTrialTitle: "Lecție demonstrativă gratuită",
+                modalTrialSub: "Lăsați datele de contact — un manager IT STEP vă va contacta în cel mai scurt timp!",
+                labelName: "Nume și prenume",
+                labelPhone: "Telefon (Moldova)",
+                labelCity: "Filiala",
+                labelProgram: "Direcția",
+                btnSubmitTrial: "Trimite cererea",
+                qrSub: "Scanați codul QR pentru a deschide toate link-urile academiei",
+                btnCopyLink: "Copiază link-ul",
+                toastCopied: "Link-ul a fost copiat!",
+                toastSent: "Cererea a fost trimisă! Vă vom contacta în curând."
+            }
+        };
+
+        // Branches Data
+        const branchesData = {
+            chisinau: {
+                name: "IT STEP Academy — Chișinău",
+                addressRu: "бул. Дечебал, 139 (bd. Decebal 139)",
+                addressRo: "bd. Decebal 139, Chișinău",
+                hoursRu: "Пн–Пт: 09:00 – 19:00 • Сб: 09:00 – 16:00",
+                hoursRo: "Lun–Vin: 09:00 – 19:00 • Sâm: 09:00 – 16:00",
+                phoneText: "+373 (22) 854-680",
+                phoneHref: "tel:+37322854680",
+                mapUrl: "https://www.google.com/maps/search/?api=1&query=IT+STEP+Academy+Decebal+139+Chisinau"
+            },
+            balti: {
+                name: "IT STEP Academy — Bălți",
+                addressRu: "ул. Штефан чел Маре, 60 (str. Ștefan cel Mare 60)",
+                addressRo: "str. Ștefan cel Mare 60, Bălți",
+                hoursRu: "Пн–Пт: 09:00 – 19:00 • Сб: 09:00 – 16:00",
+                hoursRo: "Lun–Vin: 09:00 – 19:00 • Sâm: 09:00 – 16:00",
+                phoneText: "+373 (231) 80-080",
+                phoneHref: "tel:+37323180080",
+                mapUrl: "https://www.google.com/maps/search/?api=1&query=IT+STEP+Academy+Balti+Moldova"
+            }
+        };
+
+        let currentLang = 'ru';
+        let currentBranch = 'chisinau';
+
+        // Switch Language RU / RO
+        function setLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Update toggle buttons styling
+            const btnRu = document.getElementById('btn-ru');
+            const btnRo = document.getElementById('btn-ro');
+            if (lang === 'ru') {
+                btnRu.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow";
+                btnRo.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+            } else {
+                btnRo.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow";
+                btnRu.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+            }
+
+            // Re-render current branch address in selected language
+            selectBranch(currentBranch);
+        }
+
+        // Switch Branch Info (Chișinău / Bălți)
+        function selectBranch(city) {
+            currentBranch = city;
+            const info = branchesData[city];
+
+            document.getElementById('branchName').textContent = info.name;
+            document.getElementById('branchAddress').textContent = currentLang === 'ru' ? info.addressRu : info.addressRo;
+            document.getElementById('branchHours').textContent = currentLang === 'ru' ? info.hoursRu : info.hoursRo;
+            document.getElementById('branchPhoneText').textContent = info.phoneText;
+            document.getElementById('branchPhoneLink').href = info.phoneHref;
+            document.getElementById('branchMapLink').href = info.mapUrl;
+
+            const btnCh = document.getElementById('branch-btn-chisinau');
+            const btnBa = document.getElementById('branch-btn-balti');
+            if (city === 'chisinau') {
+                btnCh.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow";
+                btnBa.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+            } else {
+                btnBa.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow";
+                btnCh.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+            }
+        }
+
+        // Category Filter
+        function filterLinks(category) {
+            // Update active tab styles
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.className = "filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white whitespace-nowrap transition";
+            });
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.className = "filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 whitespace-nowrap transition";
+            }
+
+            // Show / hide items
+            document.querySelectorAll('.link-item').forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Modals Handling
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Close modal on backdrop click
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'trialModal') closeModal('trialModal');
+            if (e.target.id === 'qrModal') closeModal('qrModal');
+        });
+
+        // Copy Page Link (Using fallback-safe execCommand)
+        function copyPageLink() {
+            const urlToCopy = window.location.href.startsWith('http') ? window.location.href : 'https://itstep.md';
+            const tempInput = document.createElement('input');
+            tempInput.value = urlToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(translations[currentLang].toastCopied);
+            } catch (err) {
+                showToast('https://itstep.md');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Form Submission Handler
+        function submitTrialForm(e) {
+            e.preventDefault();
+            closeModal('trialModal');
+            document.getElementById('trialForm').reset();
+            showToast(translations[currentLang].toastSent);
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = msg;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        // Generate QR Code on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const qrContainer = document.getElementById('qrcode');
+            if (qrContainer && typeof QRCode !== 'undefined') {
+                const targetUrl = window.location.href.startsWith('http') ? window.location.href : 'https://itstep.md';
+                new QRCode(qrContainer, {
+                    text: targetUrl,
+                    width: 170,
+                    height: 170,
+                    colorDark: "#070B19",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+        });
+    </script>
+</body>
+</html>
